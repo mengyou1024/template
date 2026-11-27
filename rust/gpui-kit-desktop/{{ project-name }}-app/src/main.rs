@@ -193,7 +193,11 @@ async fn main() {
         .run(move |cx| {
             gpui_kit::component::init(cx);
 
-            let window_bounds = Some(WindowBounds::centered(Size::new(px(640.0), px(480.0)), cx));
+            let window_bounds = Some(WindowBounds::centered(
+                None,
+                Size::new(px(640.0), px(480.0)),
+                cx,
+            ));
 
             cx.spawn(async move |cx| {
                 cx.open_window(
