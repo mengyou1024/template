@@ -202,7 +202,7 @@ pub fn run() -> Result<(), wasm_bindgen::JsValue> {
         cx.open_window(WindowOptions::default(), |window, cx| {
             cx.new(|cx| Root::new(cx.new(|_| AppView::new()), window, cx))
         })
-        .expect("Failed to open window");
+        .detach_and_log_err(cx);
 
         cx.activate(true);
     };

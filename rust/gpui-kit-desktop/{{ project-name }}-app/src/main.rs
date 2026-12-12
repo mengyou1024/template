@@ -222,6 +222,7 @@ async fn main() {
                         })
                     },
                 )
+                .await
                 .expect("Failed to open window");
             })
             .detach();
