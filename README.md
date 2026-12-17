@@ -18,6 +18,8 @@
   - 功能: GPUI Android 原生应用模板, 基于 gpui-kit + gpui-pre-mobile, NativeActivity + cargo-ndk 交叉编译, Gradle 工程打包 APK, 一键构建脚本 `android/build.bat`.
 - `rust/gpui-kit-web`
   - 功能: GPUI WebAssembly 模板, 基于 gpui-kit Web 后端, Trunk 构建 (无需 Node.js), 单一 crate 包含视图/资源/i18n/字体嵌入, 根目录直接 `trunk serve` 启动开发服务器.
+- `rust/nsh-desktop`
+  - 功能: Native Shell (nsh) 桌面应用模板, 纯 Rust (不附带 JS/QuickJS), 仅 Windows + Linux, 不用 nsh CLI/nsh build 而直接 `cargo run`/`cargo build` 启动, Workspace 结构, i18n + 单实例 + 日志系统, cargo-generate 自动生成唯一实例 id.
 - `rust/proc-macro`
   - 功能: Rust 过程宏模板, Workspace 结构(facade crate + proc-macro crate), 基于 manyhow/darling/syn/quote/proc-macro2, 含 derive、attribute、function-like 三类宏示例、错误聚合输出与集成测试.
 

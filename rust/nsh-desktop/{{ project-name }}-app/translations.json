@@ -1,0 +1,10 @@
+{
+  "en": {
+    "hello_world": "Hello, World!",
+    "switch_language": "Switch to Chinese"
+  },
+  "zh-CN": {
+    "hello_world": "你好，世界!",
+    "switch_language": "切换到英文"
+  }
+}
