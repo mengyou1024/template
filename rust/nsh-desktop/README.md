@@ -14,7 +14,8 @@
 - **单实例**：由 `AppOptions::single_instance` 提供，实例 id 由 cargo-generate 生成的 UUID 拼出。
 - **i18n**：nsh 自带的 `t!` / `set_locale`，内置中英两种翻译（`translations.json`）。
 - **日志**：基于 nsh 原生使用的 `log` crate，用 `flexi_logger` 作后端（**不涉及 tracing / 桥接层**）。
-  debug 输出到终端（彩色），release 输出到按天滚动、保留 7 天的文件（`dirs::config_dir()/{{ project-name }}/logs`）。
+  debug 输出到终端（彩色），并在启动时打一条启动日志；release 输出到按天滚动、保留 7 天的文件
+  （Windows `%APPDATA%`、Linux `$XDG_CONFIG_HOME`/`$HOME/.config` 下的 `{{ project-name }}/logs`，无需额外依赖）。
   `RUST_LOG` 控制级别（默认 `info`）；nsh 内部的 `log` 日志自动一并收集。
 - **cargo-generate**：生成项目时自动注入唯一的 `app_instance_id`。
 

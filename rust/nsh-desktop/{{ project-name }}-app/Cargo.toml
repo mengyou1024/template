@@ -8,7 +8,6 @@ nsh-core = { workspace = true }
 nsh-base = { workspace = true }
 log = { workspace = true }
 flexi_logger = { workspace = true }
-dirs = { workspace = true }
 
 # 只支持 Windows 与 Linux 桌面端：按目标系统条件链接对应的原生后端。
 [target.'cfg(target_os = "windows")'.dependencies]
