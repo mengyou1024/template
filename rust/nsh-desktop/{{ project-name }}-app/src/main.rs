@@ -5,6 +5,10 @@
     windows_subsystem = "windows"
 )]
 
+// dirs 仅在 release 写日志时通过 `dirs::config_dir()` 使用；debug 下该路径被 cfg 剔除。
+// 这里显式 `use dirs as _;` 把 crate 标记为已使用，消除 debug 构建的 unused_crate_dependencies 警告。
+use dirs as _;
+
 use flexi_logger::{Logger, LoggerHandle};
 use nsh_core::element::Root;
 use nsh_core::i18n::Translations;
@@ -34,29 +38,16 @@ fn init_logging() -> LoggerHandle {
         .expect("启动日志失败")
 }
 
-/// 用户配置目录：Windows 取 `%APPDATA%`，Linux 取 `$XDG_CONFIG_HOME`（缺省 `$HOME/.config`）。
-/// 仅 release 写日志文件时需要，故只在 release 编译，避免 debug 构建出现未使用代码/依赖。
-#[cfg(not(debug_assertions))]
-fn config_dir() -> std::path::PathBuf {
-    #[cfg(target_os = "windows")]
-    let base = std::env::var_os("APPDATA").map(std::path::PathBuf::from);
-    #[cfg(target_os = "linux")]
-    let base = std::env::var_os("XDG_CONFIG_HOME")
-        .map(std::path::PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("HOME").map(|home| std::path::PathBuf::from(home).join(".config"))
-        });
-
-    base.expect("无法获取配置目录（请设置 APPDATA 或 XDG_CONFIG_HOME / HOME）")
-}
-
 /// release 模式：日志写入按天滚动的文件，保留最近 7 天。
 /// 返回的 handle 需在 main 存活期间保持存活。
 #[cfg(not(debug_assertions))]
 fn init_logging() -> LoggerHandle {
     use flexi_logger::{Age, Cleanup, Criterion, FileSpec, Naming};
 
-    let log_dir = config_dir().join("{{ project-name }}").join("logs");
+    let log_dir = dirs::config_dir()
+        .expect("无法获取配置目录")
+        .join("{{ project-name }}")
+        .join("logs");
     std::fs::create_dir_all(&log_dir).expect("无法创建日志目录");
 
     Logger::try_with_env_or_str("info")
@@ -76,7 +67,7 @@ fn init_logging() -> LoggerHandle {
 }
 
 fn main() -> impl std::process::Termination {
-    // debug → 终端，release → 滚动文件(配置目录/{{ project-name }}/logs)
+    // debug → 终端，release → 滚动文件(dirs::config_dir()/{{ project-name }}/logs)
     // flexi_logger 直接作为 log crate 的全局 logger，自动接收 nsh 内部的日志。
     let _logger = init_logging();
 
