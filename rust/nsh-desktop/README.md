@@ -73,8 +73,8 @@ $env:RUST_LOG="info"; cargo run  # Windows PowerShell
 - 本模板刻意绕开 `nsh` CLI，适合“只做桌面、只要纯 Rust、用熟悉的 cargo 工作流”的场景。
   如需 iOS / Android / Web / 热更新 / 签名打包等能力，请改用 `nsh` CLI 与官方 Rust 模板
   （`nsh init my-app --template rust`）。
-- NSH crate 版本集中在根 `Cargo.toml` 的 `[workspace.dependencies]`，与 `nsh` CLI 版本保持一致
-  （当前 `0.10.0`）。升级时请同步 `nsh-core`、`nsh-base` 与所用平台后端的版本。
+- NSH crate 版本集中在根 `Cargo.toml` 的 `[workspace.dependencies]`，与 `nsh` CLI 版本保持一致。
+  升级时请同步 `nsh-core`、`nsh-base` 与所用平台后端的版本。
 - 翻译格式为 nsh `Translations` 接受的 JSON（语言 → key → 文本）。纯 Cargo 构建不经过
   `nsh` CLI 的 `locales/` 打包，因此这里在 `main.rs` 中用 `Translations::from_json` 直接注入；
   增加语言时在 `translations.json` 里加对应对象即可。

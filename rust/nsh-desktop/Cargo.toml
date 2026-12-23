@@ -8,17 +8,17 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace.dependencies]
-# NSH crate 版本与 nsh CLI 一致(当前 0.10)。此模板为纯 Rust 桌面应用：
+# NSH crate 版本与 nsh CLI 一致。此模板为纯 Rust 桌面应用：
 # 不依赖任何 JS / QuickJS，也不使用 nsh CLI 构建，直接 cargo run/build。
 #
 # 关键：平台后端与 engine 的 default features 含 `js`(QuickJS)、`webview`、`shader`、
 # `updater` 等，必须关闭，才能做到“不附带 JS”且只编译桌面所需的最小依赖集。
 # 与 nsh 官方 tasks-rs / gallery-rs 示例一致：全部 default-features = false。
-nsh-core = { version = "0.10", default-features = false }
-nsh-base = { version = "0.10", default-features = false }
+nsh-core = { version = "0.11", default-features = false }
+nsh-base = { version = "0.11", default-features = false }
 # 桌面后端：仅 Windows 与 Linux；每个平台按 cfg 只链接自己的后端。
-nsh-platform-windows = { version = "0.10", default-features = false }
-nsh-platform-linux = { version = "0.10", default-features = false }
+nsh-platform-windows = { version = "0.11", default-features = false }
+nsh-platform-linux = { version = "0.11", default-features = false }
 # 日志系统：nsh 内部与本应用都用 log crate 记录，直接用 log 原生后端，
 # 不引入 tracing / 桥接层。debug 输出到终端，release 输出到按天滚动的文件。
 log = "0.4"
